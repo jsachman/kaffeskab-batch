@@ -67,7 +67,7 @@ footer{font-size:13px;color:var(--guld);text-align:center;padding:24px 22px 40px
   const felter = [["Ristet",dato],["Ristegrad",(b.ristegrad||"").toLowerCase()],["Proces",b.process],["Ristning",b.batch],["Parti",b.lot]];
   $("fakta").innerHTML = felter.filter(x=>x[1] && x[1]!==" min").map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join("");
   vis("fakta");
-  if(p.risterens_note){ $("note").textContent = p.risterens_note; vis("noteblok"); }
+  if(p.risterens_note && p.status !== "KLADDE"){ $("note").textContent = p.risterens_note; vis("noteblok"); }
   if(p.smag || p.bryg){ $("smag").textContent = p.smag||""; $("bryg").textContent = p.bryg||""; vis("smagblok"); }
   if(b.kurve_bt && b.kurve_bt.length > 5){
     const pts = b.kurve_bt, W=600, H=260, pad=34;
