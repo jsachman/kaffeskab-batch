@@ -10,7 +10,7 @@ Ingen vægte, ingen kunder, ingen noter.
 import ast, json, os, re, subprocess, sys
 
 GD = os.path.expanduser("~/Library/CloudStorage/GoogleDrive-jesper@kaffesyndikatet.dk")
-ALOG_DIR = os.path.join(GD, "Andre computere", "Min PC", "Ristninger - TOPER")
+ALOG_DIR = os.path.join(GD, "Mit drev", "Ristninger - TOPER (iMac)")  # Linux-iMac'en rister fra 12-2026
 CONF = os.path.join(GD, "Mit drev", "Etiketter til print (risteriet)", "etiketter.json")
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UD = os.path.join(SITE, "batches.json")
