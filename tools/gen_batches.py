@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Bygger batches.json til k.kaffesyndikatet.dk fra Artisans ristelogs (Henrik, 11-12-2026).
+
+  gen_batches.py            # skriv ../batches.json
+  gen_batches.py --push     # skriv og git push hvis noget er ændret
+
+Kun offentlig data: kaffe, oprindelse, ristegrad, ristedato, råvarelot, ristekurve (BT) og nøgletal.
+Ingen vægte, ingen kunder, ingen noter.
+"""
+import ast, json, os, re, subprocess, sys
+
+GD = os.path.expanduser("~/Library/CloudStorage/GoogleDrive-jesper@kaffesyndikatet.dk")
+ALOG_DIR = os.path.join(GD, "Andre computere", "Min PC", "Ristninger - TOPER")
+CONF = os.path.join(GD, "Mit drev", "Etiketter til print (risteriet)", "etiketter.json")
+SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+UD = os.path.join(SITE, "batches.json")
+MIN_BATCH = 1
+import datetime
+# Poser står højst 2-3 måneder. Kun ristninger fra de sidste 180 dage kommer på siden.
+GRAENSE = (datetime.date.today() - datetime.timedelta(days=180)).isoformat()
+ADVARSLER = []
+
+RISTEGRAD = [["medium-mørk", "MEDIUM-MØRK"], ["me-mø", "MEDIUM-MØRK"], ["me mø", "MEDIUM-MØRK"], ["me mør", "MEDIUM-MØRK"],
+             ["med mørk", "MEDIUM-MØRK"], ["mørk", "MØRK"], ["mø", "MØRK"], ["medium", "MEDIUM"], ["med", "MEDIUM"],
+             ["me", "MEDIUM"], ["lys", "LYS"]]
+SLUG = {"MEDIUM-MØRK": "medium-moerk", "MØRK": "moerk", "MEDIUM": "medium", "LYS": "lys"}
+
+
+def ristegrad(navn, noter):
+    m = re.search(r"RISTEGRAD:\s*([^\n,]+)", noter or "", re.I)
+    if m:
+        return m.group(1).strip().upper()
+    t = " " + re.sub(r"[_#]", " ", navn.lower()) + " "
+    for a, b in RISTEGRAD:
+        if re.search(r"(?<![a-zæøå])" + re.escape(a) + r"(?![a-zæøå])", t):
+            return b
+    return None
+
+
+def kaffe(conf, tekst):
+    t = " " + tekst.lower().replace("_", " ") + " "
+    for k, v in conf["kaffer"].items():
+        if any(m in t for m in v["match"]):
+            return k
+    return None
+
+
+def kurve(d):
+    tx, bt = d.get("timex") or [], d.get("temp2") or []
+    ti = d.get("timeindex") or [0] * 8
+    if not tx or not bt:
+        return None
+    start = ti[0] if ti[0] < len(tx) else 0
+    slut = ti[6] if len(ti) > 6 and ti[6] else len(tx) - 1
+    t0 = tx[start]
+    pts, sidst = [], -99
+    for i in range(start, min(slut + 1, len(tx), len(bt))):
+        t = tx[i] - t0
+        if t - sidst >= 10 and bt[i] and bt[i] > 0:
+            pts.append([round(t), round(bt[i], 1)])
+            sidst = t
+    return pts
+
+
+def main():
+    conf = json.load(open(CONF))
+    ud = {}
+    for f in sorted(os.listdir(ALOG_DIR)):
+        if not f.endswith(".alog"):
+            continue
+        try:
+            d = ast.literal_eval(open(os.path.join(ALOG_DIR, f), encoding="utf-8").read())
+        except Exception:
+            continue
+        nr = d.get("roastbatchnr")
+        if not nr or int(nr) < MIN_BATCH:
+            continue
+        navn = os.path.splitext(f)[0]
+        k = kaffe(conf, (d.get("beans") or "") + " " + navn)
+        if not k:
+            continue
+        rg = ristegrad(navn, d.get("roastingnotes"))
+        K = conf["kaffer"][k]
+        c = d.get("computed") or {}
+        ristet = d.get("roastisodate") or ""
+        if ristet < GRAENSE:
+            continue
+        noegle = str(int(nr))
+        if noegle in ud:
+            # Artisans tæller er nulstillet før. Samme nummer to gange inden for 180 dage gør koderne tvetydige.
+            ADVARSLER.append(f"HKS#{noegle} findes to gange: {ud[noegle]['ristet']} og {ristet}. Den nyeste bruges.")
+            if ud[noegle]["ristet"] > ristet:
+                continue
+        ud[noegle] = {
+            "batch": f"HKS#{int(nr)}",
+            "kaffe": K["navn"], "oprindelse": K["oprindelse"], "process": K.get("process", ""),
+            "ristegrad": rg or "", "profil": f"{k}-{SLUG.get(rg, 'medium')}",
+            "ristet": ristet, "lot": K.get("lot", ""),
+            "tid_s": c.get("DROP_time"), "foerste_knaek_s": c.get("FCs_time"), "drop_bt": c.get("DROP_BT"),
+            "kurve_bt": kurve(d),
+        }
+    for a in ADVARSLER:
+        print("ADVARSEL:", a, file=sys.stderr)
+    ny = json.dumps(ud, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    gammel = open(UD).read() if os.path.exists(UD) else ""
+    if ny != gammel:
+        open(UD, "w").write(ny)
+        print(f"batches.json opdateret: {len(ud)} batches")
+        if "--push" in sys.argv:
+            subprocess.run(["git", "add", "batches.json"], cwd=SITE, check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "Batchdata opdateret"], cwd=SITE, check=True)
+            subprocess.run(["git", "push", "-q"], cwd=SITE, check=True)
+    else:
+        print(f"uændret: {len(ud)} batches")
+
+
+if __name__ == "__main__":
+    main()

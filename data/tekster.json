@@ -1,0 +1,68 @@
+{
+  "_kilde": "Mads 11-12-2026. Smag og bryg er hentet fra Shopify-produkterne (aktive 11-12) og vaultnoten 'Sortiment, bønner og brygopskrifter'. Risterens note findes ingen steder endnu: alle noter er KLADDE til Jesper. Ingen smagsnoter er opfundet.",
+  "profiler": {
+    "colombia-medium": {
+      "titel": "Colombia, Selección Planadas, medium",
+      "risterens_note": "Vi har ristet Planadas på samme profil længe. Det er bevidst. Profilen holder frugten fremme og giver sødme nok til, at den virker både som filter og espresso.",
+      "status": "KLADDE",
+      "smag": "Moden frugt med æble og appelsin, mælkechokolade, karamel/nougat og diskret mandel. Medium krop og ren eftersmag.",
+      "bryg": "Filterkaffe, V60, espresso"
+    },
+    "colombia-lys": {
+      "titel": "Colombia, Selección Planadas, lys",
+      "risterens_note": "Samme bønne som vores medium, ristet kortere. Vi stopper tidligt for at beholde syrligheden og frugten.",
+      "status": "KLADDE",
+      "smag": "Sprødt rødt og grønt æble, citrus og lette bær. Livlig syrlighed, let til medium krop.",
+      "bryg": "Filter, pour over"
+    },
+    "colombia-medium-moerk": {
+      "titel": "Colombia, Selección Planadas, medium-mørk",
+      "risterens_note": "En dybere ristning af Planadas til restauranter og brugere, der vil have mere krop i koppen.",
+      "status": "KLADDE",
+      "smag": "",
+      "bryg": ""
+    },
+    "peru-medium-moerk": {
+      "titel": "Peru, Finca Churupampa, medium-mørk",
+      "risterens_note": "Peru er den kaffe, vi rister mørkest. Vi stopper før det helt mørke, så bønnens karakter ikke forsvinder.",
+      "status": "KLADDE",
+      "smag": "Mørk chokolade, nødder og en let frugtig syrlighed.",
+      "bryg": ""
+    },
+    "peru-medium": {
+      "_note": "Peru sælges som medium-mørk. Nøglen findes, hvis Artisan-filnavnet siger medium.",
+      "titel": "Peru, Finca Churupampa",
+      "risterens_note": "Peru er den kaffe, vi rister mørkest. Vi stopper før det helt mørke, så bønnens karakter ikke forsvinder.",
+      "status": "KLADDE",
+      "smag": "Mørk chokolade, nødder og en let frugtig syrlighed.",
+      "bryg": ""
+    },
+    "rwanda-medium": {
+      "titel": "Rwanda, Abakundakawa Rushashi, medium",
+      "risterens_note": "Samme washed Bourbon som vores lyse Rwanda, ristet et nøk dybere. Det runder syrligheden af og trækker sødme og krop frem.",
+      "status": "KLADDE",
+      "smag": "Tropisk frugt, honning, citrus. Ren og livlig finish.",
+      "bryg": "V60, stempelkande, espresso"
+    },
+    "rwanda-lys": {
+      "titel": "Rwanda, Abakundakawa Rushashi, lys",
+      "risterens_note": "Lyst ristet i små batches. Den er til dig, der brygger filter og vil have blomsterne med.",
+      "status": "KLADDE",
+      "smag": "Jasmin, honningsødme og en kompleks syrlighed.",
+      "bryg": ""
+    },
+    "honduras-lys": {
+      "titel": "Honduras, José Mauricio, lys",
+      "risterens_note": "Vi rister den lyst. Den har mere at give, når man ikke brænder den af.",
+      "status": "KLADDE",
+      "smag": "Blød sødme, moden frugt.",
+      "bryg": "Filterkaffe, V60, AeroPress, espresso"
+    }
+  },
+  "faelles": {
+    "intro": "Økologisk specialkaffe ristet i Haldrup af Jesper og Bente. Her kan du se, hvordan netop din pose blev ristet.",
+    "ristevarsel": "Få besked, når vi rister igen. Første ordre sendes fragtfrit.",
+    "sporbarhed": "Koden på posen peger på præcis den ristning, din kaffe kommer fra: dato, batch og ristekurve.",
+    "afgasning": "Mellemristede bønner er bedst efter to til tre ugers afgasning. Ristedatoen står på posen."
+  }
+}

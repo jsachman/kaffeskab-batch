@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haldrup Kaffesyndikat · din pose</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--esp:#211911;--cre:#faf7f1;--guld:#7d6340;--guldm:#c4ab87}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cre);color:var(--esp);font:400 17px/1.55 "Hanken Grotesk",system-ui,sans-serif}
+header{background:var(--esp);color:var(--cre);padding:28px 22px 26px}
+header .mk{font:600 12px/1 "Hanken Grotesk";letter-spacing:.18em;text-transform:uppercase;color:var(--guldm)}
+h1{font:600 34px/1.1 Fraunces,serif;margin:10px 0 4px}
+header p{margin:0;opacity:.85}
+main{max-width:640px;margin:0 auto;padding:22px}
+.fakta{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin:6px 0 26px;padding:0;list-style:none}
+.fakta li span{display:block;font:600 11px/1.2 "Hanken Grotesk";letter-spacing:.14em;text-transform:uppercase;color:var(--guld)}
+.fakta li b{font:600 18px/1.3 Fraunces,serif}
+h2{font:600 22px/1.2 Fraunces,serif;margin:30px 0 8px}
+.note{border-left:2px solid var(--guld);padding:2px 0 2px 14px;font-style:italic}
+svg{width:100%;height:auto;display:block}
+.cta{display:block;text-align:center;background:var(--esp);color:var(--cre);text-decoration:none;padding:15px 18px;border-radius:4px;font-weight:600;margin:28px 0 10px}
+.sek{display:block;text-align:center;color:var(--guld);margin-bottom:30px}
+footer{font-size:13px;color:var(--guld);text-align:center;padding:24px 22px 40px}
+.skjult{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="mk" id="mk">Haldrup Kaffesyndikat</div>
+  <h1 id="titel">Friskristet i Haldrup</h1>
+  <p id="under">Økologisk specialkaffe fra små partier.</p>
+</header>
+<main>
+  <ul class="fakta skjult" id="fakta"></ul>
+  <section id="noteblok" class="skjult"><h2>Risterens note</h2><p class="note" id="note"></p></section>
+  <section id="smagblok" class="skjult"><h2>I koppen</h2><p id="smag"></p><p id="bryg"></p></section>
+  <section id="kurveblok" class="skjult"><h2>Ristekurven</h2><p id="kurvetekst"></p><div id="kurve"></div></section>
+  <p id="sporbarhed" class="skjult"></p>
+  <a class="cta" id="cta" href="https://lists.kaffesyndikatet.dk/ristevarsel">Få besked når vi rister</a>
+  <a class="sek" href="https://kaffesyndikatet.dk">Se alle kaffer på kaffesyndikatet.dk</a>
+</main>
+<footer>Haldrup Kaffesyndikat · Krogen 4, 8700 Horsens · Certificeret økologisk</footer>
+<script>
+(async function(){
+  const m = location.pathname.match(/\/(\d{1,5})-(\d{1,4})\/?$/);
+  const q = new URLSearchParams(location.search);
+  const batch = m ? String(parseInt(m[1],10)) : q.get("b");
+  const pose = m ? m[2].padStart(3,"0") : null;
+  if(!batch) return;
+  let B = {}, T = {};
+  try { B = await (await fetch("/batches.json",{cache:"no-store"})).json(); } catch(e){}
+  try { T = await (await fetch("/data/tekster.json",{cache:"no-store"})).json(); } catch(e){}
+  const b = B[batch];
+  const $ = id => document.getElementById(id);
+  const vis = id => $(id).classList.remove("skjult");
+  if(!b){ $("titel").textContent = "HKS#" + batch; $("under").textContent = "Vi kan ikke finde ristningen lige nu. Prøv igen om lidt."; return; }
+  const p = (T.profiler||{})[b.profil] || {};
+  const f = T.faelles || {};
+  $("mk").textContent = b.batch + (pose ? " · pose " + pose : "");
+  $("titel").textContent = b.oprindelse + " " + b.kaffe;
+  $("under").textContent = p.titel || ("Ristet " + (b.ristegrad||"").toLowerCase() + " i Haldrup");
+  const dato = b.ristet ? new Date(b.ristet+"T12:00:00").toLocaleDateString("da-DK",{day:"numeric",month:"long",year:"numeric"}) : "";
+  const mmss = s => s ? Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0") : "";
+  const felter = [["Ristet",dato],["Ristegrad",(b.ristegrad||"").toLowerCase()],["Proces",b.process],["Ristning",b.batch],["Parti",b.lot]];
+  $("fakta").innerHTML = felter.filter(x=>x[1] && x[1]!==" min").map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join("");
+  vis("fakta");
+  if(p.risterens_note){ $("note").textContent = p.risterens_note; vis("noteblok"); }
+  if(p.smag || p.bryg){ $("smag").textContent = p.smag||""; $("bryg").textContent = p.bryg||""; vis("smagblok"); }
+  if(b.kurve_bt && b.kurve_bt.length > 5){
+    const pts = b.kurve_bt, W=600, H=260, pad=34;
+    const tmax = pts[pts.length-1][0], ymin = 60, ymax = Math.max(230, ...pts.map(x=>x[1]));
+    const X = t => pad + (W-pad-10) * t / tmax, Y = v => H-pad - (H-pad-10) * (v-ymin)/(ymax-ymin);
+    let d = pts.filter(x=>x[1]>=ymin).map((x,i)=>(i?"L":"M")+X(x[0]).toFixed(1)+" "+Y(x[1]).toFixed(1)).join(" ");
+    let grid = "";
+    for(let v=100; v<=ymax; v+=50) grid += `<line x1="${pad}" x2="${W-10}" y1="${Y(v)}" y2="${Y(v)}" stroke="#c4ab87" stroke-width=".6"/><text x="4" y="${Y(v)+4}" font-size="11" fill="#7d6340">${v}°</text>`;
+    for(let t=0; t<=tmax; t+=300) grid += `<text x="${X(t)-6}" y="${H-12}" font-size="11" fill="#7d6340">${t/60}</text>`;
+    let fk = "";
+    if(b.foerste_knaek_s){ fk = `<line x1="${X(b.foerste_knaek_s)}" x2="${X(b.foerste_knaek_s)}" y1="10" y2="${H-pad}" stroke="#7d6340" stroke-dasharray="3 3"/><text x="${X(b.foerste_knaek_s)+4}" y="22" font-size="11" fill="#7d6340">1. knæk</text>`; }
+    $("kurve").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bønnetemperatur gennem ristningen">${grid}<path d="${d}" fill="none" stroke="#211911" stroke-width="2"/><text x="${W-60}" y="${H-12}" font-size="11" fill="#7d6340">minutter</text></svg>`;
+    $("kurvetekst").textContent = "Bønnernes temperatur gennem netop denne ristning, målt i tromlen.";
+    vis("kurveblok");
+  }
+  if(f.sporbarhed){ $("sporbarhed").textContent = f.sporbarhed; vis("sporbarhed"); }
+  if(f.ristevarsel){ $("cta").textContent = f.ristevarsel; }
+  document.title = b.oprindelse + " " + b.kaffe + " · " + b.batch;
+})();
+</script>
+</body>
+</html>
