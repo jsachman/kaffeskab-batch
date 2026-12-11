@@ -50,6 +50,22 @@ footer{font-size:13px;color:var(--guld);text-align:center;padding:24px 22px 40px
   const batch = m ? String(parseInt(m[1],10)) : q.get("b");
   const pose = m ? m[2].padStart(3,"0") : null;
   if(!batch) return;
+  if(q.get("vis") !== "1"){
+    // Jesper 11-12: indtil WordPress kører, går kunden til kaffens side på Shopify. UTM'en tæller scanningen i Shopify.
+    try{
+      const V = await (await fetch("/data/viderestilling.json",{cache:"no-store"})).json();
+      if(V.aktiv){
+        let B0 = {}; try { B0 = await (await fetch("/batches.json",{cache:"no-store"})).json(); } catch(e){}
+        const b0 = B0[batch] || {};
+        const kaffe = (b0.profil||"").split("-")[0];
+        const url = (V.profiler||{})[b0.profil] || (V.kaffer||{})[kaffe] || V.ellers;
+        const u = new URL(url);
+        u.searchParams.set("utm_source","kaffeskab"); u.searchParams.set("utm_medium","qr");
+        u.searchParams.set("utm_campaign","HKS"+batch); if(pose) u.searchParams.set("utm_content", pose);
+        location.replace(u.toString()); return;
+      }
+    }catch(e){}
+  }
   let B = {}, T = {};
   try { B = await (await fetch("/batches.json",{cache:"no-store"})).json(); } catch(e){}
   try { T = await (await fetch("/data/tekster.json",{cache:"no-store"})).json(); } catch(e){}

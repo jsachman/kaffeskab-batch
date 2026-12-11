@@ -1,0 +1,20 @@
+{
+  "_note": "Indtil det nye WordPress-site kører, sender QR-koden kunden til kaffens side på Shopify (Jesper 11-12). Ret her ved cutover. ?vis=1 viser batchsiden i stedet.",
+  "aktiv": true,
+  "profiler": {
+    "colombia-medium": "https://kaffesyndikatet.dk/products/columbia-seleccion-planadas-washed",
+    "colombia-medium-moerk": "https://kaffesyndikatet.dk/products/columbia-seleccion-planadas-washed",
+    "colombia-lys": "https://kaffesyndikatet.dk/products/columbia-seleccion-planadas-washed-light",
+    "peru-medium": "https://kaffesyndikatet.dk/products/peru-finca-churupampa-medium-dark",
+    "peru-medium-moerk": "https://kaffesyndikatet.dk/products/peru-finca-churupampa-medium-dark",
+    "peru-moerk": "https://kaffesyndikatet.dk/products/peru-finca-churupampa-medium-dark",
+    "rwanda-medium": "https://kaffesyndikatet.dk/products/rwanda-abakundakawa-rushashi-washed-copy",
+    "rwanda-lys": "https://kaffesyndikatet.dk/products/rwanda-abakundakawa-rushashi-copy"
+  },
+  "kaffer": {
+    "colombia": "https://kaffesyndikatet.dk/products/columbia-seleccion-planadas-washed",
+    "peru": "https://kaffesyndikatet.dk/products/peru-finca-churupampa-medium-dark",
+    "rwanda": "https://kaffesyndikatet.dk/products/rwanda-abakundakawa-rushashi-washed-copy"
+  },
+  "ellers": "https://kaffesyndikatet.dk/collections/all"
+}
