@@ -45,6 +45,17 @@ def kaffe(conf, tekst):
     return None
 
 
+def varsel_felter(conf, d, navn):
+    noter = d.get("roastingnotes") or ""
+    m = re.search(r"ETIKETTER:\s*([^\n]+)", noter, re.I)
+    privat = (not m) or bool(re.search(r"(^|[\s,;])std\b", m.group(1), re.I))
+    w = d.get("weight") or [0, 0, "Kg"]
+    kb, kn = kaffe(conf, d.get("beans") or ""), kaffe(conf, navn)
+    return {"privat": privat, "vejet": bool(float(w[1] or 0)),
+            "start": f"{d.get('roastisodate')}T{d.get('roasttime') or '00:00:00'}",
+            "konflikt": bool(kb and kn and kb != kn), "noegle": kb or kn}
+
+
 def kurve(d):
     tx, bt = d.get("timex") or [], d.get("temp2") or []
     ti = d.get("timeindex") or [0] * 8
@@ -98,6 +109,8 @@ def main():
             "ristet": ristet, "lot": K.get("lot", ""),
             "tid_s": c.get("DROP_time"), "foerste_knaek_s": c.get("FCs_time"), "drop_bt": c.get("DROP_BT"),
             "kurve_bt": kurve(d),
+            # Ristevarsel (Jesper 14-12): Listmonk-serveren læser disse felter og sender varslet selv.
+            "varsel": varsel_felter(conf, d, navn),
         }
     for a in ADVARSLER:
         print("ADVARSEL:", a, file=sys.stderr)
