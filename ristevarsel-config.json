@@ -1,0 +1,42 @@
+{
+  "_note": "Ristevarslet. Tekster, links og afgasning. Ejere: Nikolaj (mail), Agnes (afgasning), Sofie (links). Serveren henter filen hvert 5. minut fra k.kaffesyndikatet.dk. Ingen hemmeligheder her.",
+  "aktiv": true,
+  "start_batch": 89,
+  "vent_min": 90,
+  "send_fra": "07:30",
+  "send_til": "20:00",
+  "liste_id": 2,
+  "template_id": 1,
+  "test_adresse": "jesper@kaffesyndikatet.dk",
+  "afklaret": {"92": {"noegle": "colombia", "ristegrad": "LYS", "note": "Jesper 14-12 18.0x: Colombia Lys. Filnavnet siger fejlagtigt honduras."}},
+  "visningsnavn": {"colombia": "Colombia, Selección Planadas", "peru": "Peru, Finca Churupampa", "rwanda": "Rwanda, Abakundakawa Rushashi", "honduras": "Honduras, Finca El Encinón"},
+  "kort_navn": {"colombia": "Colombia", "peru": "Peru", "rwanda": "Rwanda", "honduras": "Honduras"},
+  "smag": {
+    "peru|*": "Mørk chokolade, nødder og en let frugtig syrlighed.",
+    "colombia|MEDIUM": "Moden frugt, mælkechokolade og karamel.",
+    "colombia|LYS": "Sprødt æble, citrus og lette bær.",
+    "rwanda|MEDIUM": "Tropisk frugt, honning og citrus.",
+    "rwanda|LYS": "Jasmin, honning og en livlig syrlighed."
+  },
+  "links": {
+    "colombia|MEDIUM": "https://kaffesyndikatet.dk/products/columbia-seleccion-planadas-washed",
+    "colombia|LYS": "https://kaffesyndikatet.dk/products/columbia-seleccion-planadas-washed-light",
+    "rwanda|MEDIUM": "https://kaffesyndikatet.dk/products/rwanda-abakundakawa-rushashi-medium",
+    "rwanda|LYS": "https://kaffesyndikatet.dk/products/rwanda-abakundakawa-rushashi-lys",
+    "peru|*": "https://kaffesyndikatet.dk/products/peru-finca-churupampa-medium-dark",
+    "*": "https://kaffesyndikatet.dk/collections/all"
+  },
+  "afgasning_dage": {
+    "_note": "Agnes 14-12: tidligste dag vi anbefaler, ikke hvornår kaffen topper. Jesper afgør tallene.",
+    "LYS": {"filter": 7, "espresso": 21},
+    "MEDIUM": {"filter": 5, "espresso": 14},
+    "MEDIUM-MØRK": {"filter": 5, "espresso": 14},
+    "MØRK": {"filter": 4, "espresso": 10}
+  },
+  "intro": "Vi har ristet {dato}. Kaffen kan bestilles nu, så længe lageret rækker.",
+  "levering": "Vi pakker 1 til 3 dage efter ristning og sender derefter. Du kan også hente i haveskuret på Krogen 4, alle dage kl. 7 til 19.",
+  "fragt": "Har du ikke brugt din kode RISTEVARSEL endnu, giver den fri fragt til servicepoint på din første ordre frem til 7. februar 2027.",
+  "fragt_til": "2027-02-07",
+  "privat": "Ristevarslet går til vores private kunder. Erhvervs- og abonnementskunder får kaffe efter den aftalte cyklus og skal ikke gøre noget.",
+  "hilsen": "Jesper<br>Haldrup Kaffesyndikat"
+}
