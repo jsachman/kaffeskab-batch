@@ -9,10 +9,12 @@
   "template_id": 1,
   "test_adresse": "jesper@kaffesyndikatet.dk",
   "afklaret": {"92": {"noegle": "colombia", "ristegrad": "LYS", "note": "Jesper 14-12 18.0x: Colombia Lys. Filnavnet siger fejlagtigt honduras."},
+    "96": {"noegle": "perumedlys", "ristegrad": "MEDIUM-LYS", "note": "Jesper 30-12: medium-lys med i varslet, ikke i webshoppen, bestilles paa mail, pakket i 500 g."},
     "93": {"noegle": "perumoerk", "ristegrad": "MØRK", "note": "Jesper 30-12: mørk Peru, sælges kun i 1 kg-poser, 175 kr. Ingen vare i webshoppen, derfor mailto."}},
-  "visningsnavn": {"perumoerk": "Peru, Finca Churupampa", "colombia": "Colombia, Selección Planadas", "peru": "Peru, Finca Churupampa", "rwanda": "Rwanda, Abakundakawa Rushashi", "honduras": "Honduras, Finca El Encinón"},
-  "kort_navn": {"perumoerk": "Peru mørk", "colombia": "Colombia", "peru": "Peru", "rwanda": "Rwanda", "honduras": "Honduras"},
+  "visningsnavn": {"perumedlys": "Peru, Finca Churupampa", "perumoerk": "Peru, Finca Churupampa", "colombia": "Colombia, Selección Planadas", "peru": "Peru, Finca Churupampa", "rwanda": "Rwanda, Abakundakawa Rushashi", "honduras": "Honduras, Finca El Encinón"},
+  "kort_navn": {"perumedlys": "Peru medium-lys", "perumoerk": "Peru mørk", "colombia": "Colombia", "peru": "Peru Medium", "rwanda": "Rwanda", "honduras": "Honduras"},
   "smag": {
+    "perumedlys|*": "En specialristning: samme bønner som vores Peru Medium, ristet et nøk lysere. En enkelt batch, 140 kr. pr. pose a 500 g. Den ligger ikke i webshoppen. Skriv til os, hvor mange poser du vil have, og om du vil hente dem eller have dem sendt. Så sender vi en betalingsanmodning, med fragt oveni hvis vi sender.",
     "perumoerk|*": "Kraftig og rund, med næsten ingen syrlighed. God i stempelkande, mokkakande og med mælk. En enkelt batch på 8 poser, kun i 1 kg, 175 kr. pr. pose. Den ligger ikke i webshoppen. Skriv til os, hvor mange poser du vil have, og om du vil hente dem eller have dem sendt. Så sender vi en betalingsanmodning, med fragt oveni hvis vi sender.",
     "peru|*": "Mørk chokolade, nødder og en let frugtig syrlighed.",
     "colombia|MEDIUM": "Moden frugt, mælkechokolade og karamel.",
@@ -21,6 +23,7 @@
     "rwanda|LYS": "Jasmin, honning og en livlig syrlighed."
   },
   "links": {
+    "perumedlys|*": "mailto:jesper@kaffesyndikatet.dk?subject=Peru%20medium-lys%20500%20g&body=Hej%20Jesper%0D%0A%0D%0AJeg%20vil%20gerne%20have%20___%20pose%28r%29%20Peru%20medium-lys%20a%20500%20g.%0D%0A%0D%0AJeg%20henter%20i%20haveskuret%20/%20vil%20have%20dem%20sendt%20til%20%28navn%2C%20adresse%29%3A%0D%0A%0D%0ABetalingsanmodningen%20skal%20sendes%20til%20mobil%3A%0D%0A",
     "perumoerk|*": "mailto:jesper@kaffesyndikatet.dk?subject=Peru%20m%C3%B8rk%201%20kg&body=Hej%20Jesper%0D%0A%0D%0AJeg%20vil%20gerne%20have%20___%20pose%28r%29%20m%C3%B8rk%20Peru%20a%201%20kg.%0D%0A%0D%0AJeg%20henter%20i%20haveskuret%20/%20vil%20have%20dem%20sendt%20til%20%28navn%2C%20adresse%29%3A%0D%0A%0D%0ABetalingsanmodningen%20skal%20sendes%20til%20mobil%3A%0D%0A",
     "colombia|MEDIUM": "https://kaffesyndikatet.dk/products/columbia-seleccion-planadas-washed?variant=54177560494348&utm_source=ristevarsel&utm_medium=email&utm_campaign=nyristet",
     "colombia|LYS": "https://kaffesyndikatet.dk/products/columbia-seleccion-planadas-washed-light?variant=54576626368780&utm_source=ristevarsel&utm_medium=email&utm_campaign=nyristet",
@@ -32,6 +35,7 @@
   "afgasning_dage": {
     "_note": "Agnes 14-12: tidligste dag vi anbefaler, ikke hvornår kaffen topper. Jesper afgør tallene.",
     "LYS": {"filter": 7, "espresso": 21},
+    "MEDIUM-LYS": {"filter": 7, "espresso": 21},
     "MEDIUM": {"filter": 5, "espresso": 14},
     "MEDIUM-MØRK": {"filter": 5, "espresso": 14},
     "MØRK": {"filter": 4, "espresso": 10}
