@@ -20,10 +20,20 @@ import datetime
 GRAENSE = (datetime.date.today() - datetime.timedelta(days=180)).isoformat()
 ADVARSLER = []
 
-RISTEGRAD = [["medium-mørk", "MEDIUM-MØRK"], ["me-mø", "MEDIUM-MØRK"], ["me mø", "MEDIUM-MØRK"], ["me mør", "MEDIUM-MØRK"],
+RISTEGRAD = [["medium-lys", "MEDIUM-LYS"], ["me-lys", "MEDIUM-LYS"], ["me lys", "MEDIUM-LYS"], ["medium-mørk", "MEDIUM-MØRK"], ["me-mø", "MEDIUM-MØRK"], ["me mø", "MEDIUM-MØRK"], ["me mør", "MEDIUM-MØRK"],
              ["med mørk", "MEDIUM-MØRK"], ["mørk", "MØRK"], ["mø", "MØRK"], ["medium", "MEDIUM"], ["med", "MEDIUM"],
              ["me", "MEDIUM"], ["lys", "LYS"]]
-SLUG = {"MEDIUM-MØRK": "medium-moerk", "MØRK": "moerk", "MEDIUM": "medium", "LYS": "lys"}
+SLUG = {"MEDIUM-MØRK": "medium-moerk", "MØRK": "moerk", "MEDIUM": "medium", "MEDIUM-LYS": "medium-lys", "LYS": "lys"}
+INTET_VARSEL = set()  # HKS-numre uden ristevarsel, fx {"97"}. Jesper 30-12-2026: #97 må gerne varsles.
+AGTRON_FRA = "2026-12-29"  # Camilla 30-12-2026: siden følger etiketten, som bruger Agtron. Ældre ristninger er trykt efter filnavnet.
+
+
+def agtron_grad(conf, d):
+    t = conf.get("agtron_ristegrad") or {}
+    v = next((float(d.get(f) or 0) for f in ("ground_color", "whole_color") if float(d.get(f) or 0) > 0), 0)
+    if not v or not t.get("graenser") or (d.get("roastisodate") or "") < AGTRON_FRA:
+        return None
+    return next((g for m, g in sorted(t["graenser"], key=lambda x: x[0]) if v <= m), t.get("over"))
 
 
 def ristegrad(navn, noter):
@@ -90,7 +100,7 @@ def main():
         k = kaffe(conf, (d.get("beans") or "") + " " + navn)
         if not k:
             continue
-        rg = ristegrad(navn, d.get("roastingnotes"))
+        rg = agtron_grad(conf, d) or ristegrad(navn, d.get("roastingnotes"))
         K = conf["kaffer"][k]
         c = d.get("computed") or {}
         ristet = d.get("roastisodate") or ""
@@ -112,6 +122,8 @@ def main():
             # Ristevarsel (Jesper 14-12): Listmonk-serveren læser disse felter og sender varslet selv.
             "varsel": varsel_felter(conf, d, navn),
         }
+        if rg == "MEDIUM-LYS" or noegle in INTET_VARSEL:
+            ud[noegle]["varsel"]["privat"] = False  # Camilla 30-12-2026: findes ikke som vare i webshoppen, så intet ristevarsel
     for a in ADVARSLER:
         print("ADVARSEL:", a, file=sys.stderr)
     ny = json.dumps(ud, ensure_ascii=False, separators=(",", ":"), sort_keys=True)

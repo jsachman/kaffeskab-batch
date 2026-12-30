@@ -106,20 +106,20 @@ def kandidater(c, feed, st):
 
 
 def mail(c, bs):
-    dag = bs[0]["ristet"]
+    dage = sorted({b["ristet"] for b in bs})
     navne = []
     for b in bs:
         n = c["kort_navn"].get(b["kaffe"], b["kaffe"].capitalize()) + (" lys" if b["rg"] == "LYS" else "")
         if n not in navne:
             navne.append(n)
     liste = navne[0] if len(navne) == 1 else ", ".join(navne[:-1]) + " og " + navne[-1]
-    emne = f"Nyristet {dato_kort(dag)}: {liste}"
+    emne = f"Nyristet {dato_kort(dage[-1])}: {liste}" if len(dage) == 1 else f"Nyristet: {liste}"
     blokke = []
     for b in bs:
         navn = c["visningsnavn"].get(b["kaffe"], b["kaffe"].capitalize())
         smag = opslag(c["smag"], b["kaffe"], b["rg"], "")
         ag = c["afgasning_dage"].get(b["rg"]) or c["afgasning_dage"]["MEDIUM"]
-        f_d, e_d = dag + datetime.timedelta(days=ag["filter"]), dag + datetime.timedelta(days=ag["espresso"])
+        f_d, e_d = b["ristet"] + datetime.timedelta(days=ag["filter"]), b["ristet"] + datetime.timedelta(days=ag["espresso"])
         url = html.escape(opslag(c["links"], b["kaffe"], b["rg"]))
         kort = c["kort_navn"].get(b["kaffe"], "") + (" lys" if b["rg"] == "LYS" else "")
         blokke.append(
@@ -129,7 +129,7 @@ def mail(c, bs):
             + f'<a href="{url}">Bestil {html.escape(kort)}</a></p>')
     fragt = c["fragt"] if datetime.date.today().isoformat() <= c.get("fragt_til", "9999") else ""
     krop = ("<p>Hej {{ .Subscriber.FirstName }}</p>"
-            f"<p>{html.escape(c['intro'].format(dato=dato_lang(dag)))}</p>" + "".join(blokke)
+            f"<p>{html.escape(c['intro'].format(dato=" og ".join(dato_lang(d) for d in dage)))}</p>" + "".join(blokke)
             + f"<p>{html.escape(c['levering'])}</p>" + (f"<p>{html.escape(fragt)}</p>" if fragt else "")
             + f"<p>{c['hilsen']}</p><p><small><em>{html.escape(c['privat'])}</em></small></p>")
     return emne, krop
@@ -162,12 +162,9 @@ def koer(mode="koer"):
     for nr, grund in holdt:
         if st["holdt"].get(nr) != grund:
             st["holdt"][nr] = grund; log(st, f"HKS#{nr} holdt: {grund}"); ntfy(f"Ristevarsel holdt HKS#{nr}: {grund}")
-    dage = {}
-    for b in klar:
-        dage.setdefault(b["ristet"], []).append(b)
-    for dag, bs in sorted(dage.items()):
-        bs.sort(key=lambda x: x["nr"])
-        emne, krop = mail(c, bs)
+    # Én mail for alt, der venter (30-12-2026). Samme kaffe og ristegrad nævnes kun med den nyeste ristning.
+    for bs in ([sorted(klar, key=lambda x: x["nr"])] if klar else []):
+        emne, krop = mail(c, sorted({(b["kaffe"], b["rg"]): b for b in bs}.values(), key=lambda x: x["nr"]))
         if mode in ("vis", "test"):
             print(emne); print(krop); print("send:", sendetid(c, nu) or "nu")
             if mode == "test":

@@ -8,10 +8,12 @@
   "liste_id": 2,
   "template_id": 1,
   "test_adresse": "jesper@kaffesyndikatet.dk",
-  "afklaret": {"92": {"noegle": "colombia", "ristegrad": "LYS", "note": "Jesper 14-12 18.0x: Colombia Lys. Filnavnet siger fejlagtigt honduras."}},
-  "visningsnavn": {"colombia": "Colombia, Selección Planadas", "peru": "Peru, Finca Churupampa", "rwanda": "Rwanda, Abakundakawa Rushashi", "honduras": "Honduras, Finca El Encinón"},
-  "kort_navn": {"colombia": "Colombia", "peru": "Peru", "rwanda": "Rwanda", "honduras": "Honduras"},
+  "afklaret": {"92": {"noegle": "colombia", "ristegrad": "LYS", "note": "Jesper 14-12 18.0x: Colombia Lys. Filnavnet siger fejlagtigt honduras."},
+    "93": {"noegle": "perumoerk", "ristegrad": "MØRK", "note": "Jesper 30-12: mørk Peru, sælges kun i 1 kg-poser, 175 kr. Ingen vare i webshoppen, derfor mailto."}},
+  "visningsnavn": {"perumoerk": "Peru, Finca Churupampa", "colombia": "Colombia, Selección Planadas", "peru": "Peru, Finca Churupampa", "rwanda": "Rwanda, Abakundakawa Rushashi", "honduras": "Honduras, Finca El Encinón"},
+  "kort_navn": {"perumoerk": "Peru mørk", "colombia": "Colombia", "peru": "Peru", "rwanda": "Rwanda", "honduras": "Honduras"},
   "smag": {
+    "perumoerk|*": "Kraftig og rund, med næsten ingen syrlighed. God i stempelkande, mokkakande og med mælk. En enkelt batch på 8 poser, kun i 1 kg, 175 kr. pr. pose. Skriv til os, så lægger vi en til side i haveskuret.",
     "peru|*": "Mørk chokolade, nødder og en let frugtig syrlighed.",
     "colombia|MEDIUM": "Moden frugt, mælkechokolade og karamel.",
     "colombia|LYS": "Sprødt æble, citrus og lette bær.",
@@ -19,12 +21,13 @@
     "rwanda|LYS": "Jasmin, honning og en livlig syrlighed."
   },
   "links": {
-    "colombia|MEDIUM": "https://kaffesyndikatet.dk/products/columbia-seleccion-planadas-washed",
-    "colombia|LYS": "https://kaffesyndikatet.dk/products/columbia-seleccion-planadas-washed-light",
-    "rwanda|MEDIUM": "https://kaffesyndikatet.dk/products/rwanda-abakundakawa-rushashi-medium",
-    "rwanda|LYS": "https://kaffesyndikatet.dk/products/rwanda-abakundakawa-rushashi-lys",
-    "peru|*": "https://kaffesyndikatet.dk/products/peru-finca-churupampa-medium-dark",
-    "*": "https://kaffesyndikatet.dk/collections/all"
+    "perumoerk|*": "mailto:jesper@kaffesyndikatet.dk?subject=Peru%20m%C3%B8rk%201%20kg",
+    "colombia|MEDIUM": "https://kaffesyndikatet.dk/products/columbia-seleccion-planadas-washed?utm_source=ristevarsel&utm_medium=email&utm_campaign=nyristet",
+    "colombia|LYS": "https://kaffesyndikatet.dk/products/columbia-seleccion-planadas-washed-light?utm_source=ristevarsel&utm_medium=email&utm_campaign=nyristet",
+    "rwanda|MEDIUM": "https://kaffesyndikatet.dk/products/rwanda-abakundakawa-rushashi-medium?utm_source=ristevarsel&utm_medium=email&utm_campaign=nyristet",
+    "rwanda|LYS": "https://kaffesyndikatet.dk/products/rwanda-abakundakawa-rushashi-lys?utm_source=ristevarsel&utm_medium=email&utm_campaign=nyristet",
+    "peru|*": "https://kaffesyndikatet.dk/products/peru-finca-churupampa-medium-dark?utm_source=ristevarsel&utm_medium=email&utm_campaign=nyristet",
+    "*": "https://kaffesyndikatet.dk/collections/all?utm_source=ristevarsel&utm_medium=email&utm_campaign=nyristet"
   },
   "afgasning_dage": {
     "_note": "Agnes 14-12: tidligste dag vi anbefaler, ikke hvornår kaffen topper. Jesper afgør tallene.",
