@@ -13,7 +13,7 @@
   "visningsnavn": {"perumoerk": "Peru, Finca Churupampa", "colombia": "Colombia, Selección Planadas", "peru": "Peru, Finca Churupampa", "rwanda": "Rwanda, Abakundakawa Rushashi", "honduras": "Honduras, Finca El Encinón"},
   "kort_navn": {"perumoerk": "Peru mørk", "colombia": "Colombia", "peru": "Peru", "rwanda": "Rwanda", "honduras": "Honduras"},
   "smag": {
-    "perumoerk|*": "Kraftig og rund, med næsten ingen syrlighed. God i stempelkande, mokkakande og med mælk. En enkelt batch på 8 poser, kun i 1 kg, 175 kr. pr. pose. Skriv til os, så lægger vi en til side i haveskuret.",
+    "perumoerk|*": "Kraftig og rund, med næsten ingen syrlighed. God i stempelkande, mokkakande og med mælk. En enkelt batch på 8 poser, kun i 1 kg, 175 kr. pr. pose. Den ligger ikke i webshoppen. Skriv til os, hvor mange poser du vil have, og om du vil hente dem eller have dem sendt. Så sender vi en betalingsanmodning, med fragt oveni hvis vi sender.",
     "peru|*": "Mørk chokolade, nødder og en let frugtig syrlighed.",
     "colombia|MEDIUM": "Moden frugt, mælkechokolade og karamel.",
     "colombia|LYS": "Sprødt æble, citrus og lette bær.",
@@ -21,12 +21,12 @@
     "rwanda|LYS": "Jasmin, honning og en livlig syrlighed."
   },
   "links": {
-    "perumoerk|*": "mailto:jesper@kaffesyndikatet.dk?subject=Peru%20m%C3%B8rk%201%20kg",
-    "colombia|MEDIUM": "https://kaffesyndikatet.dk/products/columbia-seleccion-planadas-washed?utm_source=ristevarsel&utm_medium=email&utm_campaign=nyristet",
-    "colombia|LYS": "https://kaffesyndikatet.dk/products/columbia-seleccion-planadas-washed-light?utm_source=ristevarsel&utm_medium=email&utm_campaign=nyristet",
-    "rwanda|MEDIUM": "https://kaffesyndikatet.dk/products/rwanda-abakundakawa-rushashi-medium?utm_source=ristevarsel&utm_medium=email&utm_campaign=nyristet",
-    "rwanda|LYS": "https://kaffesyndikatet.dk/products/rwanda-abakundakawa-rushashi-lys?utm_source=ristevarsel&utm_medium=email&utm_campaign=nyristet",
-    "peru|*": "https://kaffesyndikatet.dk/products/peru-finca-churupampa-medium-dark?utm_source=ristevarsel&utm_medium=email&utm_campaign=nyristet",
+    "perumoerk|*": "mailto:jesper@kaffesyndikatet.dk?subject=Peru%20m%C3%B8rk%201%20kg&body=Hej%20Jesper%0D%0A%0D%0AJeg%20vil%20gerne%20have%20___%20pose%28r%29%20m%C3%B8rk%20Peru%20a%201%20kg.%0D%0A%0D%0AJeg%20henter%20i%20haveskuret%20/%20vil%20have%20dem%20sendt%20til%20%28navn%2C%20adresse%29%3A%0D%0A%0D%0ABetalingsanmodningen%20skal%20sendes%20til%20mobil%3A%0D%0A",
+    "colombia|MEDIUM": "https://kaffesyndikatet.dk/products/columbia-seleccion-planadas-washed?variant=54177560494348&utm_source=ristevarsel&utm_medium=email&utm_campaign=nyristet",
+    "colombia|LYS": "https://kaffesyndikatet.dk/products/columbia-seleccion-planadas-washed-light?variant=54576626368780&utm_source=ristevarsel&utm_medium=email&utm_campaign=nyristet",
+    "rwanda|MEDIUM": "https://kaffesyndikatet.dk/products/rwanda-abakundakawa-rushashi-medium?variant=54549553447180&utm_source=ristevarsel&utm_medium=email&utm_campaign=nyristet",
+    "rwanda|LYS": "https://kaffesyndikatet.dk/products/rwanda-abakundakawa-rushashi-lys?variant=54760290418956&utm_source=ristevarsel&utm_medium=email&utm_campaign=nyristet",
+    "peru|*": "https://kaffesyndikatet.dk/products/peru-finca-churupampa-medium-dark?variant=54177552826636&utm_source=ristevarsel&utm_medium=email&utm_campaign=nyristet",
     "*": "https://kaffesyndikatet.dk/collections/all?utm_source=ristevarsel&utm_medium=email&utm_campaign=nyristet"
   },
   "afgasning_dage": {
@@ -37,7 +37,8 @@
     "MØRK": {"filter": 4, "espresso": 10}
   },
   "intro": "Vi har ristet {dato}. Kaffen kan bestilles nu, så længe lageret rækker.",
-  "levering": "Vi pakker 1 til 3 dage efter ristning og sender derefter. Du kan også hente i haveskuret på Krogen 4, alle dage kl. 7 til 19.",
+  "levering": "Vi sender kaffen til dig, eller du kan hente den i haveskuret på Krogen 4, alle dage kl. 7 til 19.",
+  "poser": {"_note": "Jesper 30-12: undgå mange 250 g-bestillinger. Ristninger til og med klar_til_hks står pakket; nyere varsles, før de er pakket.", "klar_til_hks": 97, "klar": "Står pakket og klar i 500 g-poser.", "ny": "Vi pakker den i 500 g-poser.", "undtag": ["perumoerk"]},
   "fragt": "Har du ikke brugt din kode RISTEVARSEL endnu, giver den fri fragt til servicepoint på din første ordre frem til 7. februar 2027.",
   "fragt_til": "2027-02-07",
   "privat": "Ristevarslet går til vores private kunder. Erhvervs- og abonnementskunder får kaffe efter den aftalte cyklus og skal ikke gøre noget.",

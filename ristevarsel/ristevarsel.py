@@ -122,11 +122,14 @@ def mail(c, bs):
         f_d, e_d = b["ristet"] + datetime.timedelta(days=ag["filter"]), b["ristet"] + datetime.timedelta(days=ag["espresso"])
         url = html.escape(opslag(c["links"], b["kaffe"], b["rg"]))
         kort = c["kort_navn"].get(b["kaffe"], "") + (" lys" if b["rg"] == "LYS" else "")
+        po = c.get("poser") or {}
+        pose = "" if not po or b["kaffe"] in po.get("undtag", []) else po["klar"] if b["nr"] <= po.get("klar_til_hks", 0) else po["ny"]
         blokke.append(
             f'<p><strong>{html.escape(navn)}, {b["rg"].lower()}</strong> (HKS#{b["nr"]})<br>'
             + (f"{html.escape(smag)}<br>" if smag else "")
+            + (f"{html.escape(pose)}<br>" if pose else "")
             + f"Klar til filter fra {dato_kort(f_d)}, til espresso fra {dato_kort(e_d)}.<br>"
-            + f'<a href="{url}">Bestil {html.escape(kort)}</a></p>')
+            + f'<a href="{url}">Bestil {html.escape(kort)}{", 500 g" if pose else ""}</a></p>')
     fragt = c["fragt"] if datetime.date.today().isoformat() <= c.get("fragt_til", "9999") else ""
     krop = ("<p>Hej {{ .Subscriber.FirstName }}</p>"
             f"<p>{html.escape(c['intro'].format(dato=" og ".join(dato_lang(d) for d in dage)))}</p>" + "".join(blokke)
