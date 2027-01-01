@@ -34,6 +34,11 @@ SQL
   for i in $(seq 1 30); do curl -fs -o /dev/null http://127.0.0.1:9000/subscription/form && break; sleep 1; done
 fi
 chmod 600 /etc/ristevarsel.env
+# Tom skabelon: hele udseendet ligger i layout.html
+su postgres -s /bin/bash -c "cd /tmp && psql -q -v ON_ERROR_STOP=1 -d listmonk" <<'SQL'
+INSERT INTO templates (name, type, subject, body) SELECT 'Ristevarsel, tom', 'campaign', '', '{{ template "content" . }}'
+  WHERE NOT EXISTS (SELECT 1 FROM templates WHERE name='Ristevarsel, tom');
+SQL
 python3 - <<'PY'
 import sys; sys.path.insert(0, '/opt/listmonk'); import ristevarsel as r
 n = [l["name"] for l in r.api("GET", "/api/lists?per_page=50")["data"]["results"]]
@@ -45,6 +50,7 @@ V=$(python3 $P vis); echo "$V" | head -1; echo "$V" | tail -1
 
 echo "== 4/5 Sender en testmail til dig"
 python3 $P test | tail -1
+python3 $P opdater-test | tail -1
 
 cat > /etc/systemd/system/ristevarsel.service <<'U'
 [Unit]
@@ -68,12 +74,13 @@ systemctl daemon-reload
 
 echo
 echo "== 5/5 Åbn din indbakke, og læs mailen med [TEST] i emnet."
-read -r -p "Er den rigtig? Skriv ja for at starte ristevarslet: " SVAR
+read -r -p "Er den rigtig? Skriv ja for at tage den i brug: " SVAR
 if [ "$SVAR" = "ja" ]; then
+  python3 $P opdater
   systemctl enable --now ristevarsel.timer >/dev/null 2>&1
   systemctl start ristevarsel.service
   journalctl -u ristevarsel.service -n 20 -o cat --no-pager | grep -E 'kampagne|FEJL|holdt' | tail -3 || true
   echo "== Færdig. Skriv 'installeret' i chatten."
 else
-  echo "== Ikke startet. Intet bliver sendt til kunderne. Skriv i chatten, hvad der skal rettes."
+  echo "== Ikke ændret. Et varsel, der allerede er planlagt, går ud med det gamle udseende. Skriv i chatten, hvad der skal rettes."
 fi
