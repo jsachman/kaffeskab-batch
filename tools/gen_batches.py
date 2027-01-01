@@ -26,6 +26,7 @@ RISTEGRAD = [["medium-lys", "MEDIUM-LYS"], ["me-lys", "MEDIUM-LYS"], ["me lys", 
 SLUG = {"MEDIUM-MØRK": "medium-moerk", "MØRK": "moerk", "MEDIUM": "medium", "MEDIUM-LYS": "medium-lys", "LYS": "lys"}
 VARSEL_OK = {"96"}  # Medium-lys er ikke fast vare og varsles kun, når Jesper siger ja (30-12-2026: #96).
 INTET_VARSEL = set()  # HKS-numre uden ristevarsel, fx {"97"}. Jesper 30-12-2026: #97 må gerne varsles.
+INTET_VARSEL_DATO = {"2027-01-04"}  # Ristedage uden ristevarsel. Jesper 01-01-2027: 4/1 er Lyngbygaards kaffe.
 AGTRON_FRA = "2026-12-29"  # Camilla 30-12-2026: siden følger etiketten, som bruger Agtron. Ældre ristninger er trykt efter filnavnet.
 
 
@@ -123,7 +124,7 @@ def main():
             # Ristevarsel (Jesper 14-12): Listmonk-serveren læser disse felter og sender varslet selv.
             "varsel": varsel_felter(conf, d, navn),
         }
-        if (rg == "MEDIUM-LYS" and noegle not in VARSEL_OK) or noegle in INTET_VARSEL:
+        if (rg == "MEDIUM-LYS" and noegle not in VARSEL_OK) or noegle in INTET_VARSEL or ristet in INTET_VARSEL_DATO:
             ud[noegle]["varsel"]["privat"] = False  # Camilla 30-12-2026: findes ikke som vare i webshoppen, så intet ristevarsel
     for a in ADVARSLER:
         print("ADVARSEL:", a, file=sys.stderr)
