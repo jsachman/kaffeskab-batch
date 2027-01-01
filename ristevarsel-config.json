@@ -2,6 +2,8 @@
   "_note": "Ristevarslet. Tekster, links og afgasning. Ejere: Nikolaj (mail), Agnes (afgasning), Sofie (links). Serveren henter filen hvert 5. minut fra k.kaffesyndikatet.dk. Ingen hemmeligheder her.",
   "aktiv": true,
   "start_batch": 89,
+  "maks_alder_dage": 5,
+  "udelad": {"97": "Afsat til Cobe 11/1 (produktionsplanen 01-01-2027). Varslet nævner HKS#95 i stedet."},
   "vent_min": 90,
   "send_fra": "07:30",
   "send_til": "20:00",

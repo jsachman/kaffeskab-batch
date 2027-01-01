@@ -83,13 +83,13 @@ def opslag(tabel, kaffe, rg, std=None):
 
 
 def kandidater(c, feed, st):
-    graense = (datetime.date.today() - datetime.timedelta(days=3)).isoformat()
+    graense = (datetime.date.today() - datetime.timedelta(days=c.get("maks_alder_dage", 3))).isoformat()
     klar, holdt = [], []
     for nr, b in feed.items():
         v = b.get("varsel")
         if not v or int(nr) < c["start_batch"] or nr in st["sendt"] or b.get("ristet", "") < graense:
             continue
-        if not v.get("privat"):
+        if not v.get("privat") or nr in c.get("udelad", {}):
             continue
         if not v.get("vejet"):
             holdt.append((nr, "Weight out mangler i Artisan")); continue
@@ -131,8 +131,9 @@ def mail(c, bs):
             + f"Klar til filter fra {dato_kort(f_d)}, til espresso fra {dato_kort(e_d)}.<br>"
             + f'<a href="{url}">Bestil {html.escape(kort)}{", 500 g" if pose else ""}</a></p>')
     fragt = c["fragt"] if datetime.date.today().isoformat() <= c.get("fragt_til", "9999") else ""
+    datoer = " og ".join(dato_lang(d) for d in dage)
     krop = ("<p>Hej {{ .Subscriber.FirstName }}</p>"
-            f"<p>{html.escape(c['intro'].format(dato=" og ".join(dato_lang(d) for d in dage)))}</p>" + "".join(blokke)
+            f"<p>{html.escape(c['intro'].format(dato=datoer))}</p>" + "".join(blokke)
             + f"<p>{html.escape(c['levering'])}</p>" + (f"<p>{html.escape(fragt)}</p>" if fragt else "")
             + f"<p>{c['hilsen']}</p><p><small><em>{html.escape(c['privat'])}</em></small></p>")
     return emne, krop
